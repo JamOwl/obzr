@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Воинские и специальные звания РФ (Армия, ВМФ, Полиция, МЧС)</title>
+<style>
+:root {
+--bg: #0b1120; --bg-accent: #131c31; --card: #1e293b; --card-hover: #293548;
+--text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent-hover: #0284c7;
+--accent-contrast: #0f172a; --success: #22c55e; --danger: #ef4444; --border: #334155;
+--ep-stage: radial-gradient(circle at center, #2a364b 0%, #0f172a 100%);
+--shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+--bg: #f1f5f9; --bg-accent: #ffffff; --card: #ffffff; --card-hover: #f8fafc;
+--text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-hover: #0369a1;
+--accent-contrast: #ffffff; --success: #16a34a; --danger: #dc2626; --border: #cbd5e1;
+--ep-stage: radial-gradient(circle at center, #e2e8f0 0%, #cbd5e1 100%);
+--shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+[data-theme="camo"] {
+--bg: #141913; --bg-accent: #1c241b; --card: #232d21; --card-hover: #2f3c2c;
+--text: #f2f5f0; --muted: #9ca898; --accent: #a3e635; --accent-hover: #84cc16;
+--accent-contrast: #141913; --success: #4ade80; --danger: #f87171; --border: #3a4937;
+--ep-stage: radial-gradient(circle at center, #334130 0%, #161d15 100%);
+--shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+[data-theme="snow"] {
+--bg: #0a1a2e; --bg-accent: #10263f; --card: #143050; --card-hover: #1a3c63;
+--text: #eaf6ff; --muted: #9db8d6; --accent: #7dd3fc; --accent-hover: #38bdf8;
+--accent-contrast: #082f49; --success: #4ade80; --danger: #f87171; --border: #2b4a70;
+--ep-stage: radial-gradient(circle at center, #23486f 0%, #0a1a2e 100%);
+--shadow: 0 12px 30px rgba(2,8,20,0.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body {
+background: var(--bg); color: var(--text); min-height: 100vh;
+display: flex; flex-direction: column; align-items: center; padding: 20px 20px 0;
+transition: background 0.25s, color 0.25s;
+}
+#snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.container { max-width: 880px; width: 100%; position: relative; z-index: 1; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; color: var(--accent); }
+.top-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.theme-switcher { display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); padding: 4px; border-radius: 10px; }
+.theme-btn { background: transparent; color: var(--muted); border: none; padding: 6px 11px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.theme-btn:hover { color: var(--text); }
+.theme-btn.active { background: var(--accent); color: var(--accent-contrast); }
+.drum-toggle { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.drum-toggle:hover { color: var(--text); }
+.drum-toggle.on { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+header { text-align: center; margin-bottom: 24px; }
+header h1 { font-size: 1.85rem; margin-bottom: 8px; }
+header p { color: var(--muted); font-size: 0.95rem; }
+.tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+.tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; }
+.tab-btn:hover { background: var(--card-hover); color: var(--text); }
+.tab-btn.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); transition: background 0.25s, border-color 0.25s; }
+.mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-top: 20px; }
+.mode-card { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; text-align: center; cursor: pointer; transition: transform 0.15s, border-color 0.2s, background 0.2s; }
+.mode-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.mode-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+.mode-card p { color: var(--muted); font-size: 0.84rem; line-height: 1.4; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; margin-bottom: 10px; }
+.badge-army { background: rgba(34, 197, 94, 0.18); color: #22c55e; }
+.badge-navy { background: rgba(56, 189, 248, 0.18); color: #0284c7; }
+[data-theme="dark"] .badge-navy, [data-theme="camo"] .badge-navy, [data-theme="snow"] .badge-navy { color: #38bdf8; }
+.badge-police { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+.badge-mix { background: rgba(234, 179, 8, 0.2); color: #ca8a04; }
+[data-theme="dark"] .badge-mix, [data-theme="camo"] .badge-mix, [data-theme="snow"] .badge-mix { color: #facc15; }
+.badge-mchs { background: rgba(249, 115, 22, 0.18); color: #f97316; }
+[data-theme="dark"] .badge-mchs, [data-theme="camo"] .badge-mchs, [data-theme="snow"] .badge-mchs { color: #fb923c; }
+.settings-row { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; }
+select { background: var(--bg-accent); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 0.9rem; color: var(--muted); }
+.progress-bar { width: 100%; height: 7px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; margin-bottom: 24px; border: 1px solid var(--border); }
+.progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+.question-area { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.rank-type-tag { font-size: 0.85rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; background: var(--bg-accent); color: var(--accent); border: 1px solid var(--border); }
+.reverse-prompt { width: 100%; text-align: center; padding: 14px 18px; border-radius: 14px; background: var(--bg-accent); border: 1px solid var(--border); }
+.reverse-prompt small { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+.reverse-prompt strong { font-size: 1.35rem; line-height: 1.2; }
+.epaulette-box { background: var(--ep-stage); padding: 24px 52px; border-radius: 18px; border: 1px solid var(--border); display: flex; justify-content: center; align-items: center; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+@media (max-width: 580px) { .options-grid { grid-template-columns: 1fr; } }
+.option-btn { background: var(--bg-accent); color: var(--text); border: 1px solid var(--border); padding: 14px 16px; border-radius: 11px; font-size: 1rem; font-weight: 500; cursor: pointer; text-align: left; transition: all 0.15s; display: flex; align-items: center; gap: 12px; }
+.option-btn.epaulette-option { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; min-height: 168px; }
+.option-btn:hover:not(:disabled) { background: var(--card-hover); border-color: var(--accent); }
+.option-btn:disabled { cursor: default; }
+.option-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: var(--success); font-weight: 700; }
+.option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: var(--danger); }
+.opt-key { display: inline-flex; width: 26px; height: 26px; border-radius: 7px; background: var(--card); border: 1px solid var(--border); align-items: center; justify-content: center; font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
+.opt-ep { display: flex; align-items: center; justify-content: center; width: 100%; }
+.opt-ep svg { width: 62px; height: 124px; }
+.feedback-box { width: 100%; padding: 14px 18px; border-radius: 11px; font-size: 0.95rem; display: none; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.feedback-box.show { display: flex; }
+.feedback-box.ok { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--success); }
+.feedback-box.err { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); }
+.btn-primary { background: var(--accent); color: var(--accent-contrast); border: none; padding: 10px 20px; border-radius: 9px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+.btn-secondary:hover { color: var(--text); border-color: var(--text); }
+.result-summary { text-align: center; padding: 16px 0; }
+.score-big { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 10px 0; }
+.mistakes-list { margin-top: 24px; text-align: left; }
+.mistakes-list h3 { margin-bottom: 12px; font-size: 1.1rem; color: var(--muted); }
+.mistake-item { display: flex; align-items: center; gap: 16px; background: var(--bg-accent); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; flex-wrap: wrap; }
+.mistake-item > div { min-width: 0; }
+.ref-filter { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.ref-group-title { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.ref-group-title:first-child { margin-top: 4px; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.ref-card { background: var(--bg-accent); border: 1px solid var(--border); border-radius: 14px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.15s, border-color 0.2s; }
+.ref-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.ref-card .ep-wrap { background: var(--ep-stage); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+.ref-card .title { font-weight: 700; font-size: 0.95rem; line-height: 1.25; }
+.ref-card .desc { font-size: 0.78rem; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+
+/* ===== FOOTER ===== */
+.site-footer {
+width: 100%; max-width: 880px; margin-top: 32px; padding: 22px 0;
+border-top: 1px solid var(--border); display: flex; justify-content: center;
+align-items: center; flex-wrap: wrap; gap: 14px; position: relative; z-index: 1;
+}
+.footer-home-btn {
+display: inline-flex; align-items: center; gap: 10px;
+background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+color: var(--accent-contrast); text-decoration: none;
+padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+border: 1px solid var(--border);
+box-shadow: 0 6px 18px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.footer-home-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.28); filter: brightness(1.08); }
+.footer-home-btn:active { transform: translateY(0); }
+.footer-home-btn .arrow {
+display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center;
+border-radius: 6px; background: rgba(255,255,255,0.18);
+}
+.footer-copy { color: var(--muted); font-size: 0.78rem; width: 100%; text-align: center; margin-top: 4px; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body data-theme="dark">
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<div class="container">
+<div class="top-bar">
+<div class="brand">ПОГОНЫ РФ • ТРЕНАЖЁР</div>
+<div class="top-controls">
+<button class="drum-toggle" id="drum-btn" onclick="toggleDrums()" title="Фоновая музыка: барабанный бой (синтез Web Audio)">🥁 Барабаны: выкл</button>
+<div class="theme-switcher" role="group" aria-label="Выбор темы оформления">
+<button class="theme-btn active" data-t="dark" onclick="setTheme('dark')">Тёмная</button>
+<button class="theme-btn" data-t="light" onclick="setTheme('light')">Светлая</button>
+<button class="theme-btn" data-t="camo" onclick="setTheme('camo')">Камуфляж</button>
+<button class="theme-btn" data-t="snow" onclick="setTheme('snow')">Снег</button>
+</div>
+</div>
+</div>
+<header>
+<h1>Погоны и звания Российской Федерации</h1>
+<p>Детализированный тренажёр и справочник: Сухопутные войска, ВМФ, Полиция (МВД) и МЧС</p>
+</header>
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab('quiz')">Пройти тест</button>
+<button class="tab-btn" onclick="switchTab('ref')">Справочник погон</button>
+</div>
+
+<div id="tab-quiz" class="panel">
+<div id="quiz-start">
+<h2 style="text-align:center; font-size:1.25rem;">Выберите раздел тестирования</h2>
+<div class="mode-grid">
+<div class="mode-card" onclick="startQuiz('army')"><span class="badge badge-army">Войсковые</span><h3>Сухопутные войска</h3><p>От рядового до генерала армии. Оливковое поле, красные канты и просветы.</p></div>
+<div class="mode-card" onclick="startQuiz('navy')"><span class="badge badge-navy">Корабельные</span><h3>ВМФ России</h3><p>От матроса до адмирала флота. Чёрное поле, золотые лычки, просветы и звёзды.</p></div>
+<div class="mode-card" onclick="startQuiz('police')"><span class="badge badge-police">Специальные</span><h3>Полиция (МВД)</h3><p>От рядового до генерала полиции. Иссиня-чёрное поле с красными кантами.</p></div>
+<div class="mode-card" onclick="startQuiz('mchs')"><span class="badge badge-mchs">Ведомственные</span><h3>МЧС России</h3><p>От рядового до генерала. Оранжевое поле, синие канты и просветы.</p></div>
+<div class="mode-card" onclick="startQuiz('all')"><span class="badge badge-mix">Общий зачёт</span><h3>Все ведомства</h3><p>Смешанный тест сразу по сухопутным, морским, полицейским и погонам МЧС.</p></div>
+</div>
+<div class="settings-row">
+<label for="q-count">Количество вопросов:</label>
+<select id="q-count">
+<option value="10" selected>10 вопросов</option>
+<option value="15">15 вопросов</option>
+<option value="25">25 вопросов</option>
+<option value="999">Все звания раздела</option>
+</select>
+<label for="q-direction">Формат:</label>
+<select id="q-direction">
+<option value="normal" selected>Погон → звание</option>
+<option value="reverse">Звание → погон</option>
+</select>
+</div>
+</div>
+
+<div id="quiz-play" class="hidden">
+<div class="quiz-header">
+<span id="q-counter">Вопрос 1 из 10</span>
+<span id="q-score">Счёт: 0</span>
+<button class="btn-secondary" onclick="resetQuiz()">В меню</button>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="question-area">
+<div class="rank-type-tag" id="q-branch-tag">Сухопутные войска</div>
+<div class="reverse-prompt hidden" id="reverse-prompt"></div>
+<div class="epaulette-box" id="epaulette-container"></div>
+<div class="options-grid" id="options-container"></div>
+<div class="feedback-box" id="feedback-box">
+<div id="feedback-text"></div>
+<button class="btn-primary" id="next-btn" onclick="nextQuestion()">Дальше →</button>
+</div>
+</div>
+</div>
+
+<div id="quiz-result" class="hidden">
+<div class="result-summary">
+<h2>Тест завершён!</h2>
+<div class="score-big" id="final-score">8 / 10</div>
+<p id="final-comment" style="color: var(--muted); margin-bottom: 20px;"></p>
+<button class="btn-primary" onclick="resetQuiz()">Выбрать другой режим</button>
+</div>
+<div class="mistakes-list hidden" id="mistakes-section">
+<h3>Разбор ошибок:</h3>
+<div id="mistakes-container"></div>
+</div>
+</div>
+</div>
+
+<div id="tab-ref" class="panel hidden">
+<div class="ref-filter">
+<button class="tab-btn active" id="ref-btn-army" onclick="renderRef('army')">Сухопутные (войсковые)</button>
+<button class="tab-btn" id="ref-btn-navy" onclick="renderRef('navy')">Морские (ВМФ)</button>
+<button class="tab-btn" id="ref-btn-police" onclick="renderRef('police')">Полиция (МВД)</button>
+<button class="tab-btn" id="ref-btn-mchs" onclick="renderRef('mchs')">МЧС</button>
+</div>
+<div id="ref-content"></div>
+</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+<a class="footer-home-btn" href="https://jamowl.github.io/obzr" target="_blank" rel="noopener noreferrer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M3 11.5 12 3l9 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+На главный сайт
+<span class="arrow">↗</span>
+</a>
+<div class="footer-copy">© Тренажёр «Погоны РФ» • jamowl.github.io/obzr</div>
+</footer>
+
+<script>
+const BRANCH_NAMES = {
+army: 'Сухопутные войска (войсковые)',
+navy: 'Военно-морской флот (корабельные)',
+police: 'Полиция МВД РФ (специальные)',
+mchs: 'МЧС России (войсковые)'
+};
+
+const RANKS = [
+{ id: 'a1', branch: 'army', group: 'Солдаты и сержанты', name: 'Рядовой', desc: 'Чистое оливковое поле без знаков', stripes: [] },
+{ id: 'a2', branch: 'army', group: 'Солдаты и сержанты', name: 'Ефрейтор', desc: '1 узкая поперечная лычка', stripes: ['thin'] },
+{ id: 'a3', branch: 'army', group: 'Солдаты и сержанты', name: 'Младший сержант', desc: '2 узкие поперечные лычки', stripes: ['thin', 'thin'] },
+{ id: 'a4', branch: 'army', group: 'Солдаты и сержанты', name: 'Сержант', desc: '3 узкие поперечные лычки', stripes: ['thin', 'thin', 'thin'] },
+{ id: 'a5', branch: 'army', group: 'Солдаты и сержанты', name: 'Старший сержант', desc: '1 широкая поперечная лычка', stripes: ['wide'] },
+{ id: 'a6', branch: 'army', group: 'Солдаты и сержанты', name: 'Старшина', desc: '1 широкая продольная лычка', stripes: ['vertical'] },
+{ id: 'a7', branch: 'army', group: 'Прапорщики', name: 'Прапорщик', desc: '2 малые звезды вдоль погона, без просветов', stars: [[50, 96], [50, 134]], starSize: 7.5 },
+{ id: 'a8', branch: 'army', group: 'Прапорщики', name: 'Старший прапорщик', desc: '3 малые звезды вдоль погона, без просветов', stars: [[50, 74], [50, 110], [50, 146]], starSize: 7.5 },
+{ id: 'a9', branch: 'army', group: 'Младшие офицеры', name: 'Младший лейтенант', desc: '1 просвет, 1 малая звезда (13 мм)', prosvet: 1, stars: [[50, 114]], starSize: 8 },
+{ id: 'a10', branch: 'army', group: 'Младшие офицеры', name: 'Лейтенант', desc: '1 просвет, 2 малые звезды по бокам', prosvet: 1, stars: [[32, 128], [68, 128]], starSize: 8 },
+{ id: 'a11', branch: 'army', group: 'Младшие офицеры', name: 'Старший лейтенант', desc: '1 просвет, 3 малые звезды треугольником', prosvet: 1, stars: [[32, 130], [68, 130], [50, 94]], starSize: 8 },
+{ id: 'a12', branch: 'army', group: 'Младшие офицеры', name: 'Капитан', desc: '1 просвет, 4 малые звезды', prosvet: 1, stars: [[32, 136], [68, 136], [50, 104], [50, 70]], starSize: 8 },
+{ id: 'a13', branch: 'army', group: 'Старшие офицеры', name: 'Майор', desc: '2 просвета, 1 большая звезда (20 мм)', prosvet: 2, stars: [[50, 112]], starSize: 11 },
+{ id: 'a14', branch: 'army', group: 'Старшие офицеры', name: 'Подполковник', desc: '2 просвета, 2 большие звезды на просветах', prosvet: 2, stars: [[32, 126], [68, 126]], starSize: 11 },
+{ id: 'a15', branch: 'army', group: 'Старшие офицеры', name: 'Полковник', desc: '2 просвета, 3 большие звезды треугольником', prosvet: 2, stars: [[32, 128], [68, 128], [50, 88]], starSize: 11 },
+{ id: 'a16', branch: 'army', group: 'Высшие офицеры', name: 'Генерал-майор', desc: 'Без просветов, 1 вышитая звезда (22 мм)', general: true, stars: [[50, 112]], starSize: 12.5 },
+{ id: 'a17', branch: 'army', group: 'Высшие офицеры', name: 'Генерал-лейтенант', desc: 'Без просветов, 2 вышитые звезды вдоль оси', general: true, stars: [[50, 136], [50, 88]], starSize: 12.5 },
+{ id: 'a18', branch: 'army', group: 'Высшие офицеры', name: 'Генерал-полковник', desc: 'Без просветов, 3 вышитые звезды вдоль оси', general: true, stars: [[50, 146], [50, 108], [50, 70]], starSize: 12.5 },
+{ id: 'a19', branch: 'army', group: 'Высшие офицеры', name: 'Генерал армии', desc: '1 большая вышитая звезда (40 мм), над ней звезда в венке', general: true, stars: [[50, 122]], starSize: 19 },
+
+{ id: 'n1', branch: 'navy', group: 'Матросы и старшины', name: 'Матрос', desc: 'Чистое чёрное флотское поле', stripes: [] },
+{ id: 'n2', branch: 'navy', group: 'Матросы и старшины', name: 'Старший матрос', desc: '1 узкая золотистая лычка', stripes: ['thin'] },
+{ id: 'n3', branch: 'navy', group: 'Матросы и старшины', name: 'Старшина 2 статьи', desc: '2 узкие золотистые лычки', stripes: ['thin', 'thin'] },
+{ id: 'n4', branch: 'navy', group: 'Матросы и старшины', name: 'Старшина 1 статьи', desc: '3 узкие золотистые лычки', stripes: ['thin', 'thin', 'thin'] },
+{ id: 'n5', branch: 'navy', group: 'Матросы и старшины', name: 'Главный старшина', desc: '1 широкая поперечная золотистая лычка', stripes: ['wide'] },
+{ id: 'n6', branch: 'navy', group: 'Матросы и старшины', name: 'Главный корабельный старшина', desc: '1 широкая продольная лычка (буква «Т»)', stripes: ['vertical'] },
+{ id: 'n7', branch: 'navy', group: 'Мичманы', name: 'Мичман', desc: '2 малые золотистые звезды вдоль оси', stars: [[50, 96], [50, 134]], starSize: 7.5 },
+{ id: 'n8', branch: 'navy', group: 'Мичманы', name: 'Старший мичман', desc: '3 малые золотистые звезды вдоль оси', stars: [[50, 74], [50, 110], [50, 146]], starSize: 7.5 },
+{ id: 'n9', branch: 'navy', group: 'Младшие офицеры', name: 'Младший лейтенант', desc: '1 золотистый просвет, 1 малая звезда', prosvet: 1, stars: [[50, 114]], starSize: 8 },
+{ id: 'n10', branch: 'navy', group: 'Младшие офицеры', name: 'Лейтенант', desc: '1 золотистый просвет, 2 малые звезды', prosvet: 1, stars: [[32, 128], [68, 128]], starSize: 8 },
+{ id: 'n11', branch: 'navy', group: 'Младшие офицеры', name: 'Старший лейтенант', desc: '1 золотистый просвет, 3 малые звезды', prosvet: 1, stars: [[32, 130], [68, 130], [50, 94]], starSize: 8 },
+{ id: 'n12', branch: 'navy', group: 'Младшие офицеры', name: 'Капитан-лейтенант', desc: '1 золотистый просвет, 4 малые звезды', prosvet: 1, stars: [[32, 136], [68, 136], [50, 104], [50, 70]], starSize: 8 },
+{ id: 'n13', branch: 'navy', group: 'Старшие офицеры', name: 'Капитан 3 ранга', desc: '2 золотистых просвета, 1 большая звезда', prosvet: 2, stars: [[50, 112]], starSize: 11 },
+{ id: 'n14', branch: 'navy', group: 'Старшие офицеры', name: 'Капитан 2 ранга', desc: '2 золотистых просвета, 2 большие звезды', prosvet: 2, stars: [[32, 126], [68, 126]], starSize: 11 },
+{ id: 'n15', branch: 'navy', group: 'Старшие офицеры', name: 'Капитан 1 ранга', desc: '2 золотистых просвета, 3 большие звезды', prosvet: 2, stars: [[32, 128], [68, 128], [50, 88]], starSize: 11 },
+{ id: 'n16', branch: 'navy', group: 'Высшие офицеры', name: 'Контр-адмирал', desc: 'Без просветов, 1 вышитая звезда (22 мм)', general: true, stars: [[50, 112]], starSize: 12.5 },
+{ id: 'n17', branch: 'navy', group: 'Высшие офицеры', name: 'Вице-адмирал', desc: 'Без просветов, 2 вышитые звезды вдоль оси', general: true, stars: [[50, 136], [50, 88]], starSize: 12.5 },
+{ id: 'n18', branch: 'navy', group: 'Высшие офицеры', name: 'Адмирал', desc: 'Без просветов, 3 вышитые звезды вдоль оси', general: true, stars: [[50, 146], [50, 108], [50, 70]], starSize: 12.5 },
+{ id: 'n19', branch: 'navy', group: 'Высшие офицеры', name: 'Адмирал флота', desc: '1 большая звезда (40 мм) на лучах с якорем, над ней звезда в венке', general: true, stars: [[50, 122]], starSize: 19 },
+
+{ id: 'p1', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Рядовой полиции', desc: 'Иссиня-чёрное поле с красным кантом', stripes: [] },
+{ id: 'p2', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Младший сержант полиции', desc: '2 узкие золотистые лычки', stripes: ['thin', 'thin'] },
+{ id: 'p3', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Сержант полиции', desc: '3 узкие золотистые лычки', stripes: ['thin', 'thin', 'thin'] },
+{ id: 'p4', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Старший сержант полиции', desc: '1 широкая поперечная лычка', stripes: ['wide'] },
+{ id: 'p5', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Старшина полиции', desc: '1 широкая продольная лычка', stripes: ['vertical'] },
+{ id: 'p6', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Прапорщик полиции', desc: '2 малые звезды вдоль оси, без просветов', stars: [[50, 96], [50, 134]], starSize: 7.5 },
+{ id: 'p7', branch: 'police', group: 'Рядовой и младший начсостав', name: 'Старший прапорщик полиции', desc: '3 малые звезды вдоль оси, без просветов', stars: [[50, 74], [50, 110], [50, 146]], starSize: 7.5 },
+{ id: 'p8', branch: 'police', group: 'Средний начсостав', name: 'Младший лейтенант полиции', desc: '1 красный просвет, 1 малая звезда', prosvet: 1, stars: [[50, 114]], starSize: 8 },
+{ id: 'p9', branch: 'police', group: 'Средний начсостав', name: 'Лейтенант полиции', desc: '1 красный просвет, 2 малые звезды', prosvet: 1, stars: [[32, 128], [68, 128]], starSize: 8 },
+{ id: 'p10', branch: 'police', group: 'Средний начсостав', name: 'Старший лейтенант полиции', desc: '1 красный просвет, 3 малые звезды', prosvet: 1, stars: [[32, 130], [68, 130], [50, 94]], starSize: 8 },
+{ id: 'p11', branch: 'police', group: 'Средний начсостав', name: 'Капитан полиции', desc: '1 красный просвет, 4 малые звезды', prosvet: 1, stars: [[32, 136], [68, 136], [50, 104], [50, 70]], starSize: 8 },
+{ id: 'p12', branch: 'police', group: 'Старший начсостав', name: 'Майор полиции', desc: '2 красных просвета, 1 большая звезда', prosvet: 2, stars: [[50, 112]], starSize: 11 },
+{ id: 'p13', branch: 'police', group: 'Старший начсостав', name: 'Подполковник полиции', desc: '2 красных просвета, 2 большие звезды', prosvet: 2, stars: [[32, 126], [68, 126]], starSize: 11 },
+{ id: 'p14', branch: 'police', group: 'Старший начсостав', name: 'Полковник полиции', desc: '2 красных просвета, 3 большие звезды', prosvet: 2, stars: [[32, 128], [68, 128], [50, 88]], starSize: 11 },
+{ id: 'p15', branch: 'police', group: 'Высший начсостав', name: 'Генерал-майор полиции', desc: 'Без просветов, 1 вышитая звезда в канте', general: true, stars: [[50, 112]], starSize: 12.5 },
+{ id: 'p16', branch: 'police', group: 'Высший начсостав', name: 'Генерал-лейтенант полиции', desc: 'Без просветов, 2 вышитые звезды вдоль оси', general: true, stars: [[50, 136], [50, 88]], starSize: 12.5 },
+{ id: 'p17', branch: 'police', group: 'Высший начсостав', name: 'Генерал-полковник полиции', desc: 'Без просветов, 3 вышитые звезды вдоль оси', general: true, stars: [[50, 146], [50, 108], [50, 70]], starSize: 12.5 },
+{ id: 'p18', branch: 'police', group: 'Высший начсостав', name: 'Генерал полиции РФ', desc: '1 большая вышитая звезда (40 мм), над ней звезда в венке', general: true, stars: [[50, 122]], starSize: 19 },
+
+{ id: 'm1', branch: 'mchs', group: 'Солдаты и сержанты', name: 'Рядовой', desc: 'Чистое оранжевое поле без знаков', stripes: [] },
+{ id: 'm2', branch: 'mchs', group: 'Солдаты и сержанты', name: 'Ефрейтор', desc: '1 узкая поперечная лычка', stripes: ['thin'] },
+{ id: 'm3', branch: 'mchs', group: 'Солдаты и сержанты', name: 'Младший сержант', desc: '2 узкие поперечные лычки', stripes: ['thin', 'thin'] },
+{ id: 'm4', branch: 'mchs', group: 'Солдаты и сержанты', name: 'Сержант', desc: '3 узкие поперечные лычки', stripes: ['thin', 'thin', 'thin'] },
+{ id: 'm5', branch: 'mchs', group: 'Солдаты и сержанты', name: 'Старший сержант', desc: '1 широкая поперечная лычка', stripes: ['wide'] },
+{ id: 'm6', branch: 'mchs', group: 'Солдаты и сержанты', name: 'Старшина', desc: '1 широкая продольная лычка', stripes: ['vertical'] },
+{ id: 'm7', branch: 'mchs', group: 'Прапорщики', name: 'Прапорщик', desc: '2 малые звезды вдоль погона, без просветов', stars: [[50, 96], [50, 134]], starSize: 7.5 },
+{ id: 'm8', branch: 'mchs', group: 'Прапорщики', name: 'Старший прапорщик', desc: '3 малые звезды вдоль погона, без просветов', stars: [[50, 74], [50, 110], [50, 146]], starSize: 7.5 },
+{ id: 'm9', branch: 'mchs', group: 'Младшие офицеры', name: 'Младший лейтенант', desc: '1 просвет, 1 малая звезда', prosvet: 1, stars: [[50, 114]], starSize: 8 },
+{ id: 'm10', branch: 'mchs', group: 'Младшие офицеры', name: 'Лейтенант', desc: '1 просвет, 2 малые звезды по бокам', prosvet: 1, stars: [[32, 128], [68, 128]], starSize: 8 },
+{ id: 'm11', branch: 'mchs', group: 'Младшие офицеры', name: 'Старший лейтенант', desc: '1 просвет, 3 малые звезды треугольником', prosvet: 1, stars: [[32, 130], [68, 130], [50, 94]], starSize: 8 },
+{ id: 'm12', branch: 'mchs', group: 'Младшие офицеры', name: 'Капитан', desc: '1 просвет, 4 малые звезды', prosvet: 1, stars: [[32, 136], [68, 136], [50, 104], [50, 70]], starSize: 8 },
+{ id: 'm13', branch: 'mchs', group: 'Старшие офицеры', name: 'Майор', desc: '2 просвета, 1 большая звезда', prosvet: 2, stars: [[50, 112]], starSize: 11 },
+{ id: 'm14', branch: 'mchs', group: 'Старшие офицеры', name: 'Подполковник', desc: '2 просвета, 2 большие звезды на просветах', prosvet: 2, stars: [[32, 126], [68, 126]], starSize: 11 },
+{ id: 'm15', branch: 'mchs', group: 'Старшие офицеры', name: 'Полковник', desc: '2 просвета, 3 большие звезды треугольником', prosvet: 2, stars: [[32, 128], [68, 128], [50, 88]], starSize: 11 },
+{ id: 'm16', branch: 'mchs', group: 'Высшие офицеры', name: 'Генерал-майор', desc: 'Без просветов, 1 вышитая звезда', general: true, stars: [[50, 112]], starSize: 12.5 },
+{ id: 'm17', branch: 'mchs', group: 'Высшие офицеры', name: 'Генерал-лейтенант', desc: 'Без просветов, 2 вышитые звезды вдоль оси', general: true, stars: [[50, 136], [50, 88]], starSize: 12.5 },
+{ id: 'm18', branch: 'mchs', group: 'Высшие офицеры', name: 'Генерал-полковник', desc: 'Без просветов, 3 вышитые звезды вдоль оси', general: true, stars: [[50, 146], [50, 108], [50, 70]], starSize: 12.5 },
+{ id: 'm19', branch: 'mchs', group: 'Высшие офицеры', name: 'Генерал армии', desc: '1 большая вышитая звезда, над ней звезда в венке', general: true, stars: [[50, 122]], starSize: 19 }
+];
+
+let svgUid = 0;
+
+function drawBackRays(cx, cy, innerR, outerR, count, color) {
+let out = '<g opacity="0.95">';
+for (let i = 0; i < count; i++) {
+const a = (Math.PI * 2 / count) * i - Math.PI / 2 + Math.PI / count;
+const x1 = cx + innerR * Math.cos(a), y1 = cy + innerR * Math.sin(a);
+const x2 = cx + outerR * Math.cos(a), y2 = cy + outerR * Math.sin(a);
+out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="2" stroke-linecap="round"/>`;
+}
+out += '</g>';
+return out;
+}
+
+function drawEmbroideredStar(cx, cy, r) {
+const pts = [];
+for (let i = 0; i < 10; i++) {
+const rr = i % 2 === 0 ? r : r * 0.42;
+const a = (Math.PI / 5) * i - Math.PI / 2;
+pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+}
+let out = `<polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="#fde047" stroke="#ca8a04" stroke-width="0.7"/>`;
+for (let i = 0; i < 10; i += 2) {
+out += `<line x1="${cx}" y1="${cy}" x2="${pts[i][0].toFixed(1)}" y2="${pts[i][1].toFixed(1)}" stroke="#ca8a04" stroke-width="0.5"/>`;
+}
+return out;
+}
+
+function drawWreathStar(cx, cy) {
+const gold = '#eab308';
+let out = '<g>';
+out += `<path d="M ${cx} ${cy + 11.5} C ${cx - 8} ${cy + 10} ${cx - 12} ${cy + 3} ${cx - 10} ${cy - 6.5}" fill="none" stroke="${gold}" stroke-width="1.7" stroke-linecap="round"/>`;
+out += `<path d="M ${cx} ${cy + 11.5} C ${cx + 8} ${cy + 10} ${cx + 12} ${cy + 3} ${cx + 10} ${cy - 6.5}" fill="none" stroke="${gold}" stroke-width="1.7" stroke-linecap="round"/>`;
+const leaves = [[-7.5, 8, -40], [-10.2, 4, -18], [-11.2, 0, 0], [-10.6, -4, 18], [-9, -7.5, 40]];
+leaves.forEach(([dx, dy, rot]) => {
+out += `<ellipse cx="${cx + dx}" cy="${cy + dy}" rx="3.1" ry="1.4" fill="${gold}" transform="rotate(${rot} ${cx + dx} ${cy + dy})"/>`;
+out += `<ellipse cx="${cx - dx}" cy="${cy + dy}" rx="3.1" ry="1.4" fill="${gold}" transform="rotate(${-rot} ${cx - dx} ${cy + dy})"/>`;
+});
+out += `<circle cx="${cx}" cy="${cy + 11.5}" r="1.7" fill="${gold}"/>`;
+out += drawEmbroideredStar(cx, cy - 0.5, 6.2);
+out += '</g>';
+return out;
+}
+
+function drawAnchor(cx, cy, h, color) {
+const w = h * 0.62, top = cy - h / 2, bot = cy + h / 2;
+let out = `<g stroke="${color}" fill="none" stroke-width="1.7" stroke-linecap="round">`;
+out += `<circle cx="${cx}" cy="${top + 2}" r="1.8" stroke-width="1.3"/>`;
+out += `<line x1="${cx}" y1="${top + 3.8}" x2="${cx}" y2="${bot - 3}"/>`;
+out += `<line x1="${cx - w * 0.32}" y1="${top + 6.5}" x2="${cx + w * 0.32}" y2="${top + 6.5}" stroke-width="1.5"/>`;
+out += `<path d="M ${cx - w * 0.5} ${bot - 7} Q ${cx - w * 0.42} ${bot - 1} ${cx} ${bot - 2.5} Q ${cx + w * 0.42} ${bot - 1} ${cx + w * 0.5} ${bot - 7}" stroke-width="1.6"/>`;
+out += `<path d="M ${cx - w * 0.5} ${bot - 7} l -2 2.6 M ${cx + w * 0.5} ${bot - 7} l 2 2.6" stroke-width="1.4"/>`;
+out += '</g>';
+return out;
+}
+
+function drawFacetedStar(cx, cy, outerR, isGeneral, branch) {
+const innerR = outerR * 0.39;
+const pts = [];
+for (let i = 0; i < 10; i++) {
+const r = i % 2 === 0 ? outerR : innerR;
+const angle = (Math.PI / 5) * i - Math.PI / 2;
+pts.push([cx + r * Math.cos(angle), cy + r * Math.sin(angle)]);
+}
+let out = '<g>';
+if (outerR >= 17 && branch === 'navy') out += drawBackRays(cx, cy, outerR * 0.55, outerR * 1.5, 20, '#6b7280');
+if (isGeneral) {
+const edgeColor = branch === 'navy' ? '#1e293b' : (branch === 'mchs' ? '#1d4ed8' : '#dc2626');
+const edgePts = pts.map(([x, y]) => {
+const dx = x - cx, dy = y - cy;
+return `${(cx + dx * 1.18).toFixed(1)},${(cy + dy * 1.18).toFixed(1)}`;
+}).join(' ');
+out += `<polygon points="${edgePts}" fill="${edgeColor}" stroke="#713f12" stroke-width="0.6"/>`;
+}
+const shadowPts = pts.map(([x, y]) => `${x.toFixed(1)},${(y + 1.2).toFixed(1)}`).join(' ');
+out += `<polygon points="${shadowPts}" fill="rgba(0,0,0,0.45)"/>`;
+for (let i = 0; i < 10; i++) {
+const p1 = pts[i];
+const p2 = pts[(i + 1) % 10];
+const isLight = i % 2 === 0;
+const fill = isLight ? '#fef08a' : '#ca8a04';
+out += `<polygon points="${cx.toFixed(1)},${cy.toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" fill="${fill}" stroke="#854d0e" stroke-width="0.25"/>`;
+}
+if (outerR >= 17) {
+const innerColor = branch === 'navy' ? '#0f172a' : (branch === 'mchs' ? '#1d4ed8' : '#b91c1c');
+const midPts = pts.map(([x, y]) => {
+const dx = x - cx, dy = y - cy;
+return `${(cx + dx * 0.56).toFixed(1)},${(cy + dy * 0.56).toFixed(1)}`;
+}).join(' ');
+out += `<polygon points="${midPts}" fill="${innerColor}" stroke="#facc15" stroke-width="0.8"/>`;
+if (branch === 'navy') out += drawAnchor(cx, cy + 0.5, outerR * 1.05, '#fde047');
+}
+out += '</g>';
+return out;
+}
+
+function renderEpauletteSVG(rank, width = 104, height = 208) {
+svgUid++;
+const uid = svgUid;
+const b = rank.branch;
+let cTop = '#55653d', cBot = '#3d492b', kant = '#dc2626', prosvet = '#dc2626', stripeFill = '#eab308';
+if (b === 'navy') { cTop = '#1e2533'; cBot = '#0f131a'; kant = '#eab308'; prosvet = '#eab308'; stripeFill = '#facc15'; }
+else if (b === 'police') { cTop = '#1c2538'; cBot = '#101624'; kant = '#dc2626'; prosvet = '#dc2626'; stripeFill = '#eab308'; }
+else if (b === 'mchs') { cTop = '#b45309'; cBot = '#7c2d12'; kant = '#1d4ed8'; prosvet = '#1d4ed8'; stripeFill = '#eab308'; }
+if (b === 'army') stripeFill = '#dc2626';
+
+let inner = `<g clip-path="url(#clip-${uid})"><rect x="10" y="10" width="80" height="180" fill="url(#fabric-${uid})" opacity="0.22"/>`;
+if (rank.general) {
+const zigColor = b === 'navy' ? '#eab308' : (b === 'police' ? '#facc15' : (b === 'mchs' ? '#fde68a' : '#ca8a04'));
+inner += `<polygon points="19,180 81,180 77,45 50,21 23,45" fill="none" stroke="${zigColor}" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85"/>`;
+}
+if (rank.prosvet === 1) inner += `<rect x="47.5" y="14" width="5" height="172" fill="${prosvet}" />`;
+else if (rank.prosvet === 2) { inner += `<rect x="30" y="20" width="4.8" height="166" fill="${prosvet}" />`; inner += `<rect x="65.2" y="20" width="4.8" height="166" fill="${prosvet}" />`; }
+if (rank.stripes && rank.stripes.length > 0) {
+const isGold = b !== 'army';
+const sGrad = isGold ? `url(#gold-galoon-${uid})` : '#dc2626';
+const sStroke = isGold ? '#854d0e' : '#7f1d1d';
+if (rank.stripes[0] === 'vertical') {
+inner += `<rect x="42" y="42" width="16" height="142" fill="${sGrad}" stroke="${sStroke}" stroke-width="0.6"/>`;
+if (b === 'navy') inner += `<rect x="14" y="42" width="72" height="12" fill="${sGrad}" stroke="${sStroke}" stroke-width="0.6"/>`;
+} else if (rank.stripes[0] === 'wide') {
+inner += `<rect x="12" y="76" width="76" height="22" fill="${sGrad}" stroke="${sStroke}" stroke-width="0.7"/>`;
+} else {
+const count = rank.stripes.length;
+const startY = 84 - (count - 1) * 7.5;
+for (let i = 0; i < count; i++) inner += `<rect x="12" y="${startY + i * 15}" width="76" height="9.5" fill="${sGrad}" stroke="${sStroke}" stroke-width="0.6"/>`;
+}
+}
+inner += `<polygon points="17.5,182.5 82.5,182.5 78.5,43.5 50,18.5 21.5,43.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" stroke-dasharray="2.5,2"/>`;
+inner += '</g>';
+if (rank.stars) rank.stars.forEach(([cx, cy]) => { inner += drawFacetedStar(cx, cy, rank.starSize, rank.general, b); });
+if (rank.starSize >= 19) inner += drawWreathStar(50, 66);
+
+const button = `<g>
+<circle cx="50" cy="31" r="7.5" fill="rgba(0,0,0,0.45)" transform="translate(0,1.2)"/>
+<circle cx="50" cy="31" r="7.5" fill="url(#btn-grad-${uid})" stroke="#713f12" stroke-width="0.9"/>
+<circle cx="50" cy="31" r="5" fill="none" stroke="#854d0e" stroke-width="0.7" stroke-dasharray="1.5,1"/>
+<circle cx="48" cy="29" r="1.8" fill="#fef9c3" opacity="0.75"/>
+</g>`;
+
+return `<svg width="${width}" height="${height}" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="base-grad-${uid}" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="${cTop}"/><stop offset="100%" stop-color="${cBot}"/>
+</linearGradient>
+<linearGradient id="gold-galoon-${uid}" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#ca8a04"/><stop offset="35%" stop-color="#fde047"/>
+<stop offset="65%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/>
+</linearGradient>
+<radialGradient id="btn-grad-${uid}" cx="35%" cy="35%" r="65%">
+<stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/>
+</radialGradient>
+<pattern id="fabric-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M 0 2 L 4 2 M 2 0 L 2 4" stroke="#000" stroke-width="0.6"/>
+</pattern>
+<clipPath id="clip-${uid}"><polygon points="15,185 85,185 81,42 50,15 19,42"/></clipPath>
+<filter id="drop-${uid}" x="-15%" y="-10%" width="130%" height="125%">
+<feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0.5"/>
+</filter>
+</defs>
+<polygon points="13.5,186.5 86.5,186.5 82.5,41 50,13 17.5,41"
+fill="url(#base-grad-${uid})" stroke="${kant}" stroke-width="3.2" stroke-linejoin="round" filter="url(#drop-${uid})"/>
+${inner}${button}
+</svg>`;
+}
+
+let snowRAF = null, snowFlakes = [];
+function snowResize() { const c = document.getElementById('snow-canvas'); c.width = window.innerWidth; c.height = window.innerHeight; }
+function makeFlakes() {
+snowFlakes = [];
+for (let i = 0; i < 140; i++) {
+snowFlakes.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: 0.8 + Math.random() * 2.6, sp: 0.4 + Math.random() * 1.4, ph: Math.random() * Math.PI * 2, dr: 0.2 + Math.random() * 0.6, op: 0.35 + Math.random() * 0.6 });
+}
+}
+function snowLoop() {
+const c = document.getElementById('snow-canvas'); const ctx = c.getContext('2d');
+ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = '#ffffff';
+snowFlakes.forEach(f => {
+f.y += f.sp; f.ph += 0.01; f.x += Math.sin(f.ph) * f.dr;
+if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; }
+if (f.x > c.width + 4) f.x = -4; if (f.x < -4) f.x = c.width + 4;
+ctx.globalAlpha = f.op; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+});
+ctx.globalAlpha = 1; snowRAF = requestAnimationFrame(snowLoop);
+}
+function startSnow() { if (snowRAF) return; snowResize(); if (!snowFlakes.length) makeFlakes(); snowLoop(); }
+function stopSnow() { if (snowRAF) { cancelAnimationFrame(snowRAF); snowRAF = null; } const c = document.getElementById('snow-canvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+window.addEventListener('resize', () => { if (document.body.getAttribute('data-theme') === 'snow') snowResize(); });
+
+function setTheme(themeName) {
+document.body.setAttribute('data-theme', themeName);
+document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.t === themeName));
+if (themeName === 'snow') startSnow(); else stopSnow();
+try { localStorage.setItem('pogony-theme', themeName); } catch (e) {}
+}
+(function initTheme() { try { const saved = localStorage.getItem('pogony-theme'); if (saved && ['dark', 'light', 'camo', 'snow'].includes(saved)) setTheme(saved); } catch (e) {} })();
+
+let audioCtx = null, masterGain = null, noiseBuf = null, drumTimer = null, drumsOn = false, nextNoteTime = 0, totalSteps = 0;
+const DRUM_BPM = 104;
+function ensureAudio() {
+if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; audioCtx = new AC(); masterGain = audioCtx.createGain(); masterGain.gain.value = 0.55; masterGain.connect(audioCtx.destination); }
+if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function getNoise() {
+if (noiseBuf) return noiseBuf;
+const len = Math.floor(audioCtx.sampleRate * 0.5);
+noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+const d = noiseBuf.getChannelData(0);
+for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+return noiseBuf;
+}
+function playSnare(t, vel) {
+const src = audioCtx.createBufferSource(); src.buffer = getNoise();
+const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.8;
+const hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700;
+const g = audioCtx.createGain(); g.gain.setValueAtTime(vel, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(masterGain); src.start(t); src.stop(t + 0.2);
+}
+function playBass(t, vel) {
+const o = audioCtx.createOscillator(); o.type = 'sine';
+o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+const g = audioCtx.createGain(); g.gain.setValueAtTime(vel, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+o.connect(g); g.connect(masterGain); o.start(t); o.stop(t + 0.3);
+}
+function scheduleStep(step, t) {
+const s = step % 16; const bar = Math.floor(step / 16); const rollBar = bar % 4 === 3;
+if (rollBar && s >= 12) { playSnare(t, 0.28 + (s - 12) * 0.14); return; }
+if (s % 2 === 0) playSnare(t, (s === 0 || s === 8) ? 0.8 : 0.38);
+if (s === 0 || s === 8) playBass(t, 0.75);
+}
+function drumScheduler() { const stepDur = 60 / DRUM_BPM / 4; while (nextNoteTime < audioCtx.currentTime + 0.12) { scheduleStep(totalSteps, nextNoteTime); nextNoteTime += stepDur; totalSteps++; } }
+function toggleDrums() {
+drumsOn = !drumsOn; const btn = document.getElementById('drum-btn');
+if (drumsOn) { ensureAudio(); nextNoteTime = audioCtx.currentTime + 0.06; totalSteps = 0; drumTimer = setInterval(drumScheduler, 25); btn.textContent = '🥁 Барабаны: вкл'; btn.classList.add('on'); }
+else { clearInterval(drumTimer); drumTimer = null; btn.textContent = '🥁 Барабаны: выкл'; btn.classList.remove('on'); }
+}
+
+let currentQuestions = [], currentIndex = 0, score = 0, mistakes = [], answered = false, activeRefBranch = 'army', quizDirection = 'normal';
+function shuffle(arr) { const copy = [...arr]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
+function switchTab(tab) {
+document.querySelectorAll('.tabs .tab-btn').forEach((b, idx) => b.classList.toggle('active', (tab === 'quiz' && idx === 0) || (tab === 'ref' && idx === 1)));
+document.getElementById('tab-quiz').classList.toggle('hidden', tab !== 'quiz');
+document.getElementById('tab-ref').classList.toggle('hidden', tab !== 'ref');
+if (tab === 'ref') renderRef(activeRefBranch);
+}
+function startQuiz(mode) {
+quizDirection = document.getElementById('q-direction').value;
+const pool = mode === 'all' ? RANKS : RANKS.filter(r => r.branch === mode);
+const countVal = parseInt(document.getElementById('q-count').value, 10);
+const shuffled = shuffle(pool);
+currentQuestions = shuffled.slice(0, Math.min(countVal, shuffled.length));
+currentIndex = 0; score = 0; mistakes = [];
+document.getElementById('quiz-start').classList.add('hidden');
+document.getElementById('quiz-result').classList.add('hidden');
+document.getElementById('quiz-play').classList.remove('hidden');
+showQuestion();
+}
+function showQuestion() {
+answered = false; const q = currentQuestions[currentIndex]; const total = currentQuestions.length;
+document.getElementById('q-counter').textContent = `Вопрос ${currentIndex + 1} из ${total}`;
+document.getElementById('q-score').textContent = `Счёт: ${score}`;
+document.getElementById('progress-fill').style.width = `${(currentIndex / total) * 100}%`;
+document.getElementById('q-branch-tag').textContent = BRANCH_NAMES[q.branch];
+const epBox = document.getElementById('epaulette-container');
+const reversePrompt = document.getElementById('reverse-prompt');
+if (quizDirection === 'reverse') { epBox.classList.add('hidden'); reversePrompt.classList.remove('hidden'); reversePrompt.innerHTML = `<small>Найдите погон для звания</small><strong>${q.name}</strong>`; }
+else { epBox.classList.remove('hidden'); reversePrompt.classList.add('hidden'); epBox.innerHTML = renderEpauletteSVG(q, 120, 240); }
+const sameBranch = RANKS.filter(r => r.branch === q.branch && r.id !== q.id);
+const distractors = shuffle(sameBranch).slice(0, 3);
+const options = shuffle([q, ...distractors]);
+const optContainer = document.getElementById('options-container'); optContainer.innerHTML = '';
+options.forEach((opt, i) => {
+const btn = document.createElement('button');
+btn.className = quizDirection === 'reverse' ? 'option-btn epaulette-option' : 'option-btn';
+btn.dataset.rankId = opt.id;
+if (quizDirection === 'reverse') { btn.innerHTML = `<span class="opt-key">${i + 1}</span><span class="opt-ep">${renderEpauletteSVG(opt, 62, 124)}</span>`; btn.setAttribute('aria-label', `Вариант ${i + 1}`); }
+else { btn.innerHTML = `<span class="opt-key">${i + 1}</span><span>${opt.name}</span>`; }
+btn.onclick = () => selectAnswer(opt, btn); optContainer.appendChild(btn);
+});
+document.getElementById('feedback-box').className = 'feedback-box';
+}
+function selectAnswer(selectedOpt, btnEl) {
+if (answered) return; answered = true;
+const q = currentQuestions[currentIndex]; const isCorrect = selectedOpt.id === q.id;
+document.querySelectorAll('.option-btn').forEach(b => { b.disabled = true; if (b.dataset.rankId === q.id) b.classList.add('correct'); });
+const fb = document.getElementById('feedback-box'); const fbText = document.getElementById('feedback-text');
+if (isCorrect) { score++; document.getElementById('q-score').textContent = `Счёт: ${score}`; fb.className = 'feedback-box show ok'; fbText.innerHTML = quizDirection === 'reverse' ? `<strong>Верно!</strong> Вы нашли погон для звания <strong>${q.name}</strong>.` : `<strong>Верно!</strong> Это ${q.name} (${q.desc.toLowerCase()}).`; }
+else { btnEl.classList.add('wrong'); mistakes.push({ question: q, chosen: selectedOpt }); fb.className = 'feedback-box show err'; fbText.innerHTML = quizDirection === 'reverse' ? `<strong>Ошибка.</strong> Нужен был погон для звания <strong>${q.name}</strong> (${q.desc.toLowerCase()}).` : `<strong>Ошибка.</strong> Правильный ответ: <strong>${q.name}</strong> (${q.desc.toLowerCase()}).`; }
+document.getElementById('next-btn').textContent = currentIndex + 1 < currentQuestions.length ? 'Дальше →' : 'Показать результат';
+}
+function nextQuestion() { currentIndex++; if (currentIndex < currentQuestions.length) showQuestion(); else showResults(); }
+function showResults() {
+document.getElementById('quiz-play').classList.add('hidden');
+document.getElementById('quiz-result').classList.remove('hidden');
+const total = currentQuestions.length; const pct = Math.round((score / total) * 100);
+document.getElementById('final-score').textContent = `${score} / ${total} (${pct}%)`;
+let comment = 'Отличный результат! Вы уверенно различаете звания.';
+if (pct < 50) comment = 'Рекомендуем изучить вкладку «Справочник погон» и повторить попытку.';
+else if (pct < 85) comment = 'Хороший результат! Обратите внимание на число просветов и размер звёзд.';
+document.getElementById('final-comment').textContent = comment;
+const mistakesSec = document.getElementById('mistakes-section');
+const mistakesList = document.getElementById('mistakes-container'); mistakesList.innerHTML = '';
+if (mistakes.length > 0) {
+mistakesSec.classList.remove('hidden');
+mistakes.forEach(m => {
+const div = document.createElement('div'); div.className = 'mistake-item';
+if (quizDirection === 'reverse') {
+div.innerHTML = `<div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:4px;">Правильный погон</div>${renderEpauletteSVG(m.question, 56, 112)}</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:4px;">Ваш выбор</div>${m.chosen ? renderEpauletteSVG(m.chosen, 56, 112) : ''}</div></div><div><div style="font-weight:700; color:var(--success);">Правильно: ${m.question.name}</div><div style="font-size:0.86rem; color:var(--danger); margin-top:4px;">Ваш ответ: ${m.chosen ? m.chosen.name : '—'}</div><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">${BRANCH_NAMES[m.question.branch]} • ${m.question.desc}</div></div>`;
+} else {
+div.innerHTML = `<div>${renderEpauletteSVG(m.question, 62, 124)}</div><div><div style="font-weight:700; color:var(--success);">Правильно: ${m.question.name}</div><div style="font-size:0.86rem; color:var(--danger); margin-top:4px;">Ваш ответ: ${m.chosen ? m.chosen.name : '—'}</div><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">${BRANCH_NAMES[m.question.branch]} • ${m.question.desc}</div></div>`;
+}
+mistakesList.appendChild(div);
+});
+} else { mistakesSec.classList.add('hidden'); }
+}
+function resetQuiz() { document.getElementById('quiz-play').classList.add('hidden'); document.getElementById('quiz-result').classList.add('hidden'); document.getElementById('quiz-start').classList.remove('hidden'); }
+function renderRef(branch) {
+activeRefBranch = branch;
+['army', 'navy', 'police', 'mchs'].forEach(b => document.getElementById(`ref-btn-${b}`).classList.toggle('active', b === branch));
+const container = document.getElementById('ref-content'); container.innerHTML = '';
+const branchRanks = RANKS.filter(r => r.branch === branch);
+const groups = [...new Set(branchRanks.map(r => r.group))];
+groups.forEach(groupName => {
+const title = document.createElement('div'); title.className = 'ref-group-title'; title.textContent = groupName; container.appendChild(title);
+const grid = document.createElement('div'); grid.className = 'ref-grid';
+branchRanks.filter(r => r.group === groupName).forEach(r => {
+const card = document.createElement('div'); card.className = 'ref-card';
+card.innerHTML = `<div class="ep-wrap">${renderEpauletteSVG(r, 94, 188)}</div><div class="title">${r.name}</div><div class="desc">${r.desc}</div>`;
+grid.appendChild(card);
+});
+container.appendChild(grid);
+});
+}
+document.addEventListener('keydown', (e) => {
+if (document.getElementById('quiz-play').classList.contains('hidden')) return;
+if (['1', '2', '3', '4'].includes(e.key) && !answered) { const idx = parseInt(e.key, 10) - 1; const btns = document.querySelectorAll('.option-btn'); if (btns[idx]) btns[idx].click(); }
+else if (e.key === 'Enter' && answered) { nextQuestion(); }
+});
+</script>
+</body>
+</html>
