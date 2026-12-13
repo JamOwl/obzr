@@ -257,42 +257,21 @@
       opacity: 0.9;
     }
 
-    /* Exact SVG Salute Kinematics (Right arm / viewer's left):
-       Shoulder pivot: (64, 102)
-       Elbow pivot: (64, 134), upper arm length = 32
-       Fingertips at rest: (64, 174), forearm+hand length = 40
-       In SVG clockwise rotation is positive (+):
-       1. Upper arm rotates +110deg -> elbow rises outward and upward to (34, 91)
-       2. Forearm rotates +145deg relative to upper arm (total 255deg from down) ->
-          fingertips reach (73, 52), touching the right temple / visor edge!
-    */
     @keyframes breath {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-2.5px); }
     }
 
     @keyframes saluteShoulder {
-      0%, 12%, 100% {
-        transform: rotate(0deg);
-      }
-      24%, 76% {
-        transform: rotate(110deg);
-      }
-      88% {
-        transform: rotate(0deg);
-      }
+      0%, 12%, 100% { transform: rotate(0deg); }
+      24%, 76% { transform: rotate(110deg); }
+      88% { transform: rotate(0deg); }
     }
 
     @keyframes saluteElbow {
-      0%, 12%, 100% {
-        transform: rotate(0deg);
-      }
-      24%, 76% {
-        transform: rotate(145deg);
-      }
-      88% {
-        transform: rotate(0deg);
-      }
+      0%, 12%, 100% { transform: rotate(0deg); }
+      24%, 76% { transform: rotate(145deg); }
+      88% { transform: rotate(0deg); }
     }
 
     @keyframes blink {
@@ -541,40 +520,28 @@
 
       <div class="soldier-stage" title="Наведите для ускорения приветствия">
         <svg class="soldier-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Анимированный векторный солдат, выполняющий воинское приветствие">
-          <!-- Ground shadow -->
           <ellipse class="anim-shadow" cx="100" cy="228" rx="46" ry="7" fill="#000000" />
-
-          <!-- Boots -->
           <path d="M74 214 L94 214 L94 226 L68 226 C68 219 71 214 74 214 Z" fill="#1e2429" />
           <path d="M106 214 L126 214 C129 214 132 219 132 226 L106 226 Z" fill="#1e2429" />
-
-          <!-- Legs -->
           <rect x="76" y="162" width="18" height="54" rx="4" fill="#2a4a31" />
           <rect x="106" y="162" width="18" height="54" rx="4" fill="#2a4a31" />
-          <!-- Knee pads -->
           <rect x="78" y="182" width="14" height="10" rx="3" fill="#1f3824" />
           <rect x="108" y="182" width="14" height="10" rx="3" fill="#1f3824" />
 
-          <!-- Upper Body Group -->
           <g class="anim-torso">
-            <!-- Left arm (viewer's right, at attention along the seam) -->
             <path d="M134 102 C143 104 148 114 148 126 L148 158 C148 163 142 166 137 165 C132 164 130 160 130 155 L130 112 Z" fill="#355e3e" />
             <circle cx="139" cy="164" r="6.5" fill="#dfa87e" />
 
-            <!-- Torso / Tunic -->
             <path d="M66 100 C66 93 74 90 84 90 L116 90 C126 90 134 93 134 100 L131 164 L69 164 Z" fill="#3e6b48" />
-            <!-- Chest pockets & placket -->
             <line x1="100" y1="92" x2="100" y2="164" stroke="#2a4a31" stroke-width="2" />
             <rect x="75" y="112" width="18" height="20" rx="2.5" fill="#355e3e" stroke="#2a4a31" stroke-width="1.5" />
             <line x1="75" y1="118" x2="93" y2="118" stroke="#2a4a31" stroke-width="1.5" />
             <rect x="107" y="112" width="18" height="20" rx="2.5" fill="#355e3e" stroke="#2a4a31" stroke-width="1.5" />
             <line x1="107" y1="118" x2="125" y2="118" stroke="#2a4a31" stroke-width="1.5" />
 
-            <!-- Belt & Buckle -->
             <rect x="68" y="150" width="64" height="10" rx="2" fill="#1f2428" />
             <rect x="93" y="149" width="14" height="12" rx="2" fill="#d4af37" stroke="#9c7e1c" stroke-width="1.2" />
 
-            <!-- Shoulder Straps (Погоны) -->
             <g class="anim-epaulette">
               <polygon points="66,96 84,91 85,99 67,104" fill="#4f855b" stroke="#d4af37" stroke-width="1.3" />
               <circle cx="75.5" cy="97.5" r="1.6" fill="#ffd700" />
@@ -582,11 +549,9 @@
               <circle cx="124.5" cy="97.5" r="1.6" fill="#ffd700" />
             </g>
 
-            <!-- Collar -->
             <polygon points="88,90 100,101 92,104 83,93" fill="#2a4a31" />
             <polygon points="112,90 100,101 108,104 117,93" fill="#2a4a31" />
 
-            <!-- Head -->
             <g>
               <rect x="92" y="78" width="16" height="15" rx="4" fill="#dfa87e" />
               <circle cx="77" cy="64" r="5.5" fill="#dfa87e" />
@@ -601,22 +566,15 @@
               <path d="M104 56 Q109 54 114 56" stroke="#3b2f2f" stroke-width="2" fill="none" stroke-linecap="round" />
               <path d="M94 74 Q100 78 106 74" stroke="#8c583a" stroke-width="2" fill="none" stroke-linecap="round" />
 
-              <!-- Military Cap -->
               <path d="M74 47 C74 30 85 24 100 24 C115 24 126 30 126 47 Z" fill="#3e6b48" />
               <rect x="75" y="42" width="50" height="7" rx="2" fill="#2a4a31" />
-              <!-- Cap Visor -->
               <path d="M74 48 Q100 55 126 48 Q115 51 100 51 Q85 51 74 48 Z" fill="#161b1e" />
-              <!-- Cockade -->
               <ellipse cx="100" cy="36" rx="4.5" ry="5.5" fill="#d4af37" />
               <ellipse cx="100" cy="36" rx="2.2" ry="3" fill="#c53030" />
             </g>
 
-            <!-- Right Arm (viewer's left — salutes cleanly to right temple/visor) -->
             <g class="anim-salute-shoulder">
-              <!-- Upper arm (shoulder at 64,102 -> elbow at 64,134) -->
               <rect x="56" y="96" width="16" height="44" rx="8" fill="#355e3e" />
-
-              <!-- Forearm + Straightened Palm (elbow pivot at 64,134) -->
               <g class="anim-salute-elbow">
                 <rect x="57" y="130" width="14" height="34" rx="7" fill="#3e6b48" />
                 <rect x="59.5" y="160" width="9" height="14" rx="4" fill="#f2c6a0" />
@@ -633,7 +591,7 @@
     <section>
       <div class="section-header">
         <h3>Материалы каталога</h3>
-        <span class="section-count">Доступно: 1</span>
+        <span class="section-count">Доступно: 2</span>
       </div>
 
       <div class="catalog-grid">
@@ -644,9 +602,21 @@
               <span class="badge-ready">Доступно</span>
             </div>
             <h4>ПОГОНЫ</h4>
-            <p>Интерактивный тренажёр и визуальный справочник знаков различия: армия, ВМФ и полиция РФ.</p>
+            <p>Интерактивный тренажёр и визуальный справочник знаков различия: армия, ВМФ, полиция и МЧС РФ.</p>
           </div>
           <a href="https://jamowl.github.io/obzr/pogon" class="card-btn">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-cat">Военная подготовка</span>
+              <span class="badge-ready">Доступно</span>
+            </div>
+            <h4>ВИДЫ И РОДА ВОЙСК РФ</h4>
+            <p>Справочник и тест по структуре ВС РФ: сухопутные войска, ВКС, ВМФ, РВСН, ВДВ, войска беспилотных систем и спецвойска.</p>
+          </div>
+          <a href="https://jamowl.github.io/obzr/vid" class="card-btn">Открыть материал →</a>
         </article>
       </div>
     </section>

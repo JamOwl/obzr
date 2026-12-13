@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Структура ВС РФ: Виды и рода войск (ОБЗР)</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --surface: #161c24;
+      --surface-2: #1e2631;
+      --border: #2a3442;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.15);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --gold: #ca8a04;
+      --gold-soft: rgba(202, 138, 4, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 1.25rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem;
+      border-radius: 12px;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Reference View */
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.48rem 1rem;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .emblem-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .type-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.25rem;
+    }
+
+    .type-vid {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .type-rod {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .type-spec {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .unit-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .unit-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sub-branches {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    .sub-branches strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .sub-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .sub-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    /* Quiz View */
+    .quiz-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-setup h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-setup p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .setup-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .setup-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .choice-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .choice-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .choice-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.9rem 1.25rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .q-visual {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .q-visual .emblem-box {
+      width: 86px;
+      height: 86px;
+      border-radius: 16px;
+    }
+
+    .q-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 0.95rem 1.15rem;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .next-btn {
+      margin-top: 1.25rem;
+      display: none;
+    }
+
+    .result-score {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 0.75rem 0;
+    }
+
+    .mistakes-list {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mistake-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      padding: 0.9rem 1rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.35rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">
+        <div class="brand-badge">ВС РФ</div>
+        <div class="brand-title">Виды и рода войск РФ • ОБЗР</div>
+      </div>
+      <div class="nav-actions">
+        <a href="https://jamowl.github.io/obzr/" class="btn-ghost">← В каталог ОБЗР</a>
+        <button id="themeToggle" class="btn-ghost" type="button">Светлая тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Структура Вооружённых Сил РФ</h1>
+      <p>Актуальный справочник и тренажёр по курсу ОБЗР: 3 вида ВС РФ, 3 отдельных рода войск (включая РВСН, ВДВ и Войска беспилотных систем) и специальные войска.</p>
+
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabRef" type="button">📖 Справочник структуры</button>
+        <button class="tab-btn" id="tabQuiz" type="button">🎯 Пройти тест</button>
+      </div>
+    </section>
+
+    <!-- REFERENCE SECTION -->
+    <section id="refSection">
+      <div class="filter-pills">
+        <button class="pill active" data-cat="all" type="button">Вся структура (10)</button>
+        <button class="pill" data-cat="vid" type="button">Виды ВС РФ (3)</button>
+        <button class="pill" data-cat="rod" type="button">Отдельные рода войск (3)</button>
+        <button class="pill" data-cat="spec" type="button">Специальные войска и тыл (4)</button>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quizSection" class="hidden">
+      <div class="quiz-box">
+        <!-- Setup -->
+        <div id="quizSetup" class="quiz-setup">
+          <h2>Настройка тестирования</h2>
+          <p>Проверьте знание структуры ВС РФ: отличие видов от родов войск, задачи танковых войск, РВСН, ВДВ и операторов БПЛА.</p>
+
+          <div class="setup-group">
+            <span class="setup-label">Выберите режим:</span>
+            <div class="radio-grid" id="modeSelect">
+              <div class="choice-card selected" data-mode="mixed">
+                <strong>Общий зачёт (12 вопросов)</strong>
+                <span>Виды, рода войск, вооружение и задачи</span>
+              </div>
+              <div class="choice-card" data-mode="structure">
+                <strong>Вид или род войск? (10 вопросов)</strong>
+                <span>Определите статус формирования в структуре ВС РФ</span>
+              </div>
+              <div class="choice-card" data-mode="tasks">
+                <strong>Задачи и техника (10 вопросов)</strong>
+                <span>Танковые войска, РВСН, ВДВ, ВБС (дроноводы)</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="startQuizBtn" class="btn-primary" type="button">Начать тестирование →</button>
+        </div>
+
+        <!-- Active Question -->
+        <div id="quizPlay" class="hidden">
+          <div class="quiz-top">
+            <span id="qCounter">Вопрос 1 из 10</span>
+            <span id="qScore" style="color: var(--gold);">Счёт: 0</span>
+          </div>
+
+          <div class="q-visual" id="qVisual"></div>
+          <div class="q-text" id="qText"></div>
+          <div class="options-list" id="optionsList"></div>
+          <div class="feedback-box" id="feedbackBox"></div>
+          <button id="nextQBtn" class="btn-primary next-btn" type="button">Следующий вопрос →</button>
+        </div>
+
+        <!-- Result -->
+        <div id="quizResult" class="hidden">
+          <h2 style="text-align: center;">Тест завершён!</h2>
+          <div class="result-score" id="finalScore">0 / 10</div>
+          <p id="resultVerdict" style="text-align: center; color: var(--muted); margin-bottom: 1.5rem;"></p>
+
+          <button id="restartQuizBtn" class="btn-primary" type="button">Пройти ещё раз</button>
+
+          <div id="mistakesContainer" class="mistakes-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Учебный тренажёр ОБЗР • <a href="https://jamowl.github.io/obzr/">jamowl.github.io/obzr</a> • Разработано студией JamOwl
+  </footer>
+
+  <script>
+    // SVG Vector Emblems for each branch
+    const ICONS = {
+      sv: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4L32 10V20C32 28.5 26.8 34.8 20 37C13.2 34.8 8 28.5 8 20V10L20 4Z" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e" stroke-width="2.2"/>
+        <path d="M13 27L27 13M27 27L13 13" stroke="#eab308" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="4" fill="#22c55e"/>
+      </svg>`,
+      vks: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 5L25 22L36 27L22 28L20 36L18 28L4 27L15 22L20 5Z" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="20" cy="21" r="3" fill="#eab308"/>
+      </svg>`,
+      vmf: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="10" r="3.5" stroke="#38bdf8" stroke-width="2.2"/>
+        <path d="M20 13.5V33M13 18H27M10 25C10 30.5 14.5 34 20 34C25.5 34 30 30.5 30 25" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+      rvsn: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4C23 10 24 16 24 24H16C16 16 17 10 20 4Z" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444" stroke-width="2.2"/>
+        <path d="M16 24L11 30H16M24 24L29 30H24" stroke="#ef4444" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M18 30L20 36L22 30" stroke="#eab308" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      vdv: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 18C8 11 13.4 6 20 6C26.6 6 32 11 32 18H8Z" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2.2"/>
+        <path d="M10 18L20 31L30 18M20 18V31" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="17" y="31" width="6" height="4" rx="1" fill="#eab308"/>
+      </svg>`,
+      vbs: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="16" width="8" height="8" rx="2" fill="#eab308" fill-opacity="0.3" stroke="#eab308" stroke-width="2.2"/>
+        <path d="M16 16L10 10M24 16L30 10M16 24L10 30M24 24L30 30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="4" stroke="#38bdf8" stroke-width="1.8"/>
+        <circle cx="30" cy="10" r="4" stroke="#38bdf8" stroke-width="1.8"/>
+        <circle cx="10" cy="30" r="4" stroke="#38bdf8" stroke-width="1.8"/>
+        <circle cx="30" cy="30" r="4" stroke="#38bdf8" stroke-width="1.8"/>
+      </svg>`,
+      tank: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 18L16 12H25L27 18H13Z" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e" stroke-width="2"/>
+        <line x1="27" y1="15" x2="36" y2="15" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="7" y="18" width="26" height="6" rx="2" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e" stroke-width="2"/>
+        <rect x="6" y="24" width="28" height="6" rx="3" stroke="#eab308" stroke-width="2"/>
+      </svg>`,
+      reb: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="3.5" fill="#eab308"/>
+        <path d="M13 13C9.5 16.5 9.5 23.5 13 27M27 13C30.5 16.5 30.5 23.5 27 27" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8.5 8.5C3 14.5 3 25.5 8.5 31.5M31.5 8.5C37 14.5 37 25.5 31.5 31.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      </svg>`,
+      eng: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 28H32L28 16H12L8 28Z" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M15 16V10H25V16" stroke="#eab308" stroke-width="2.2"/>
+      </svg>`,
+      mto: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="12" width="18" height="13" rx="2" fill="#eab308" fill-opacity="0.2" stroke="#eab308" stroke-width="2"/>
+        <path d="M25 16H31L34 20V25H25V16Z" stroke="#eab308" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="13" cy="27" r="3" fill="#38bdf8"/>
+        <circle cx="29" cy="27" r="3" fill="#38bdf8"/>
+      </svg>`
+    };
+
+    // Structured Database of Russian Armed Forces (2025-2026 structure)
+    const UNITS_DATA = [
+      {
+        id: "sv",
+        cat: "vid",
+        badge: "Вид ВС РФ",
+        badgeClass: "type-vid",
+        name: "Сухопутные войска (СВ)",
+        icon: ICONS.sv,
+        desc: "Самый многочисленный вид Вооружённых Сил РФ. Предназначен для ведения боевых действий преимущественно на суше, отражения ударов противника и удержания территорий.",
+        subTitle: "Входят рода войск:",
+        subs: ["Мотострелковые войска", "Танковые войска (ТВ)", "Ракетные войска и артиллерия (РВиА)", "Войска ПВО Сухопутных войск", "Разведывательные соединения"]
+      },
+      {
+        id: "vks",
+        cat: "vid",
+        badge: "Вид ВС РФ",
+        badgeClass: "type-vid",
+        name: "Воздушно-космические силы (ВКС)",
+        icon: ICONS.vks,
+        desc: "Вид ВС РФ, объединяющий авиацию, противовоздушную и противоракетную оборону, а также космические силы для защиты государства в воздушно-космической сфере.",
+        subTitle: "Включают в себя:",
+        subs: ["Военно-воздушные силы (ВВС)", "Войска ПВО-ПРО", "Космические войска"]
+      },
+      {
+        id: "vmf",
+        cat: "vid",
+        badge: "Вид ВС РФ",
+        badgeClass: "type-vid",
+        name: "Военно-Морской Флот (ВМФ)",
+        icon: ICONS.vmf,
+        desc: "Вид ВС РФ, предназначенный для вооружённой защиты интересов России в Мировом океане, нанесения ударов по морским и береговым объектам, ядерного сдерживания с моря.",
+        subTitle: "Включает рода сил и флоты:",
+        subs: ["Подводные силы", "Надводные силы", "Морская авиация", "Морская пехота", "Береговые ракетно-артиллерийские войска"]
+      },
+      {
+        id: "rvsn",
+        cat: "rod",
+        badge: "Отдельный род войск",
+        badgeClass: "type-rod",
+        name: "Ракетные войска стратегического назначения (РВСН)",
+        icon: ICONS.rvsn,
+        desc: "Отдельный род войск ВС РФ, сухопутный компонент стратегических ядерных сил. Находится в постоянной боевой готовности для ядерного сдерживания агрессии.",
+        subTitle: "Основное вооружение:",
+        subs: ["Шахтные комплексы («Ярс», «Сармат», «Воевода»)", "Подвижные грунтовые комплексы («Ярс», «Тополь-М»)"]
+      },
+      {
+        id: "vdv",
+        cat: "rod",
+        badge: "Отдельный род войск",
+        badgeClass: "type-rod",
+        name: "Воздушно-десантные войска (ВДВ)",
+        icon: ICONS.vdv,
+        desc: "Отдельный высокомобильный род войск («крылатая пехота»), предназначенный для охвата противника по воздуху и выполнения задач в его тылу.",
+        subTitle: "Особенности:",
+        subs: ["Десантирование парашютным и посадочным способом", "Десантно-штурмовые и парашютно-десантные дивизии", "Резерв Верховного Главнокомандующего"]
+      },
+      {
+        id: "vbs",
+        cat: "rod",
+        badge: "Отдельный род войск",
+        badgeClass: "type-rod",
+        name: "Войска беспилотных систем (ВБС)",
+        icon: ICONS.vbs,
+        desc: "Новый отдельный род войск ВС РФ (сформирован в 2025 году). Объединяет расчёты операторов БПЛА, FPV-дронов, наземных роботизированных комплексов и безэкипажных катеров.",
+        subTitle: "Ключевые направления:",
+        subs: ["Операторы FPV-дронов и разведывательных БПЛА", "Ударные беспилотные комплексы", "Наземные роботы и безэкипажные катера (БЭК)", "Инженеры и техники по ремонту дронов"]
+      },
+      {
+        id: "tank",
+        cat: "spec",
+        badge: "Род войск в составе СВ",
+        badgeClass: "type-spec",
+        name: "Танковые войска (ТВ)",
+        icon: ICONS.tank,
+        desc: "Главная ударная сила Сухопутных войск. Обладают высокой огневой мощью, надёжной броневой защитой и высокой подвижностью для прорыва обороны противника.",
+        subTitle: "Основные задачи и техника:",
+        subs: ["Прорыв подготовленной обороны", "Развитие успеха на главном направлении", "Основные танки: Т-90М «Прорыв», Т-80БВМ, Т-72Б3М"]
+      },
+      {
+        id: "reb",
+        cat: "spec",
+        badge: "Специальные войска",
+        badgeClass: "type-spec",
+        name: "Войска радиоэлектронной борьбы (РЭБ)",
+        icon: ICONS.reb,
+        desc: "Специальные войска, обеспечивающие подавление систем связи, разведки и управления противника, а также защиту собственных систем и подавление БПЛА.",
+        subTitle: "Задачи РЭБ:",
+        subs: ["Радиоэлектронное подавление связи и РЛС", "Противодействие вражеским БПЛА и спутниковой навигации", "Защита своих штабов от технической разведки"]
+      },
+      {
+        id: "eng",
+        cat: "spec",
+        badge: "Специальные войска",
+        badgeClass: "type-spec",
+        name: "Инженерные войска и войска РХБЗ",
+        icon: ICONS.eng,
+        desc: "Специальные войска, выполняющие инженерное обеспечение боя (фортификация, разминирование, переправы) и защиту от радиационного, химического и биологического оружия.",
+        subTitle: "Специализация:",
+        subs: ["Инженерная разведка и разминирование", "Наведение понтонных переправ", "Огнемётные системы и аэрозольная маскировка (РХБЗ)"]
+      },
+      {
+        id: "mto",
+        cat: "spec",
+        badge: "Обеспечение ВС РФ",
+        badgeClass: "type-spec",
+        name: "Материально-техническое обеспечение (МТО)",
+        icon: ICONS.mto,
+        desc: "Единая система органов управления, соединений и частей, обеспечивающих войска боеприпасами, горючим, продовольствием, вещевым имуществом и ремонтом техники.",
+        subTitle: "Включает:",
+        subs: ["Транспортное и дорожное обеспечение", "Служба горючего и смазочных материалов", "Ремонтно-восстановительные подразделения"]
+      }
+    ];
+
+    // Quiz Question Bank
+    const QUESTIONS_BANK = [
+      {
+        cat: "structure",
+        icon: ICONS.sv,
+        q: "Сколько видов Вооружённых Сил входит в структуру ВС РФ?",
+        opts: ["3 вида (Сухопутные войска, ВКС, ВМФ)", "5 видов (включая ВДВ и РВСН)", "2 вида (Армия и Флот)", "4 вида (СВ, ВВС, ВМФ, ПВО)"],
+        ans: 0,
+        exp: "В структуру ВС РФ входят ровно 3 вида войск: Сухопутные войска (СВ), Воздушно-космические силы (ВКС) и Военно-Морской Флот (ВМФ)."
+      },
+      {
+        cat: "structure",
+        icon: ICONS.rvsn,
+        q: "Какой статус в структуре ВС РФ имеют Ракетные войска стратегического назначения (РВСН)?",
+        opts: ["Вид Вооружённых Сил", "Отдельный род войск ВС РФ", "Род войск в составе ВКС", "Специальные войска тыла"],
+        ans: 1,
+        exp: "РВСН — это отдельный род войск ВС РФ, подчиняющийся напрямую Генеральному штабу и составляющий основу наземных стратегических ядерных сил."
+      },
+      {
+        cat: "structure",
+        icon: ICONS.vbs,
+        q: "К какой категории в структуре ВС РФ относятся Войска беспилотных систем (ВБС)?",
+        opts: ["Отдельный род войск ВС РФ", "Подразделение МЧС России", "Вид Вооружённых Сил РФ", "Часть космических войск"],
+        ans: 0,
+        exp: "Войска беспилотных систем (ВБС) сформированы как новый отдельный род войск ВС РФ, объединяющий расчёты БПЛА, FPV-дронов и робототехнических комплексов."
+      },
+      {
+        cat: "structure",
+        icon: ICONS.tank,
+        q: "В состав какого вида войск входят Танковые войска (ТВ)?",
+        opts: ["В состав Сухопутных войск (СВ)", "Это отдельный род войск", "В состав Воздушно-десантных войск", "В состав специальных войск РЭБ"],
+        ans: 0,
+        exp: "Танковые войска (ТВ) являются родом войск в составе Сухопутных войск и представляют собой их главную ударную силу."
+      },
+      {
+        cat: "structure",
+        icon: ICONS.vdv,
+        q: "Какой статус в ВС РФ имеют Воздушно-десантные войска (ВДВ)?",
+        opts: ["Вид Вооружённых Сил", "Род войск в составе ВКС", "Отдельный род войск ВС РФ", "Специальные войска"],
+        ans: 2,
+        exp: "ВДВ — это отдельный высокомобильный род войск ВС РФ, являющийся резервом Верховного Главнокомандующего."
+      },
+      {
+        cat: "structure",
+        icon: ICONS.vks,
+        q: "Какие силы объединяют Воздушно-космические силы (ВКС) России?",
+        opts: ["ВВС, войска ПВО-ПРО и Космические войска", "Только дальнюю и истребительную авиацию", "РВСН и морскую авиацию", "ВДВ и войска РЭБ"],
+        ans: 0,
+        exp: "ВКС были созданы путём объединения Военно-воздушных сил (ВВС), Войск противовоздушной и противоракетной обороны (ПВО-ПРО) и Космических войск."
+      },
+      {
+        cat: "tasks",
+        icon: ICONS.vbs,
+        q: "Какие задачи выполняют операторы и расчёты Войск беспилотных систем (дроноводы)?",
+        opts: ["Воздушная разведка, корректировка огня и поражение целей FPV-дронами", "Только запуск космических спутников связи", "Управление атомными подводными крейсерами", "Охрана шахтных пусковых установок РВСН"],
+        ans: 0,
+        exp: "Войска беспилотных систем ведут воздушную, наземную и морскую разведку, корректируют огонь артиллерии и наносят удары дронами-камикадзе и сбросами."
+      },
+      {
+        cat: "tasks",
+        icon: ICONS.tank,
+        q: "Какова главная боевая роль Танковых войск в общевойсковом бою?",
+        opts: ["Прорыв подготовленной обороны и развитие успеха на главном направлении", "Радиоэлектронное подавление спутников", "Десантирование в глубокий тыл на парашютах", "Наведение понтонных переправ через реки"],
+        ans: 0,
+        exp: "Благодаря сочетанию огневой мощи, бронирования и подвижности Танковые войска используются на главных направлениях для прорыва обороны противника."
+      },
+      {
+        cat: "tasks",
+        icon: ICONS.rvsn,
+        q: "Какие ракетные комплексы стоят на вооружении РВСН России?",
+        opts: ["«Ярс», «Тополь-М», «Сармат», «Воевода»", "«Калибр» и «Циркон» на подводных лодках", "ЗРК «С-400 Триумф» и «Панцирь-С1»", "РСЗО «Град» и «Ураган»"],
+        ans: 0,
+        exp: "Основу ударной группировки РВСН составляют межконтинентальные баллистические ракеты шахтного и подвижного грунтового базирования («Ярс», «Тополь-М», «Сармат»)."
+      },
+      {
+        cat: "tasks",
+        icon: ICONS.reb,
+        q: "Какой род специальных войск отвечает за подавление связи противника и борьбу с вражескими дронами с помощью радиопомех?",
+        opts: ["Войска радиоэлектронной борьбы (РЭБ)", "Инженерные войска", "Материально-техническое обеспечение (МТО)", "Морская пехота ВМФ"],
+        ans: 0,
+        exp: "Войска РЭБ подавляют каналы управления и навигации беспилотников, радиосвязь и РЛС противника."
+      },
+      {
+        cat: "tasks",
+        icon: ICONS.vmf,
+        q: "Что из перечисленного НЕ входит в состав Военно-Морского Флота (ВМФ)?",
+        opts: ["Ракетные войска стратегического назначения (РВСН)", "Подводные и надводные силы", "Морская пехота", "Береговые ракетно-артиллерийские войска"],
+        ans: 0,
+        exp: "РВСН — это отдельный род войск сухопутного базирования. В ВМФ входят подводные, надводные силы, морская авиация, морская пехота и береговые войска."
+      },
+      {
+        cat: "tasks",
+        icon: ICONS.eng,
+        q: "Какие войска отвечают за установку минных заграждений, разминирование и наведение переправ?",
+        opts: ["Инженерные войска", "Войска связи", "Космические войска", "Войска ПВО"],
+        ans: 0,
+        exp: "Инженерные войска выполняют задачи инженерной разведки, разминирования местности, оборудования окопов и наведения мостовых переправ."
+      }
+    ];
+
+    // ==========================================
+    // RENDER REFERENCE CARDS
+    // ==========================================
+    const cardsGrid = document.getElementById("cardsGrid");
+    const filterPills = document.querySelectorAll(".pill");
+
+    function renderReference(catFilter = "all") {
+      cardsGrid.innerHTML = "";
+      const list = catFilter === "all"
+        ? UNITS_DATA
+        : UNITS_DATA.filter(u => u.cat === catFilter);
+
+      list.forEach(u => {
+        const card = document.createElement("article");
+        card.className = "unit-card";
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="emblem-box">${u.icon}</div>
+            <div>
+              <span class="type-badge ${u.badgeClass}">${u.badge}</span>
+              <h3>${u.name}</h3>
+            </div>
+          </div>
+          <p class="unit-desc">${u.desc}</p>
+          <div class="sub-branches">
+            <strong>${u.subTitle}</strong>
+            <div class="sub-tags">
+              ${u.subs.map(s => `<span class="sub-tag">${s}</span>`).join("")}
+            </div>
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderReference(pill.dataset.cat);
+      });
+    });
+
+    // ==========================================
+    // TABS & THEME
+    // ==========================================
+    const tabRef = document.getElementById("tabRef");
+    const tabQuiz = document.getElementById("tabQuiz");
+    const refSection = document.getElementById("refSection");
+    const quizSection = document.getElementById("quizSection");
+
+    tabRef.addEventListener("click", () => {
+      tabRef.classList.add("active");
+      tabQuiz.classList.remove("active");
+      refSection.classList.remove("hidden");
+      quizSection.classList.add("hidden");
+    });
+
+    tabQuiz.addEventListener("click", () => {
+      tabQuiz.classList.add("active");
+      tabRef.classList.remove("active");
+      quizSection.classList.remove("hidden");
+      refSection.classList.add("hidden");
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("obzr-troops-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      themeToggle.textContent = "Тёмная тема";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("obzr-troops-theme", "dark");
+        themeToggle.textContent = "Светлая тема";
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("obzr-troops-theme", "light");
+        themeToggle.textContent = "Тёмная тема";
+      }
+    });
+
+    // ==========================================
+    // QUIZ ENGINE
+    // ==========================================
+    let selectedMode = "mixed";
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let mistakes = [];
+
+    const modeCards = document.querySelectorAll("#modeSelect .choice-card");
+    modeCards.forEach(card => {
+      card.addEventListener("click", () => {
+        modeCards.forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedMode = card.dataset.mode;
+      });
+    });
+
+    const quizSetup = document.getElementById("quizSetup");
+    const quizPlay = document.getElementById("quizPlay");
+    const quizResult = document.getElementById("quizResult");
+    const startQuizBtn = document.getElementById("startQuizBtn");
+    const nextQBtn = document.getElementById("nextQBtn");
+    const restartQuizBtn = document.getElementById("restartQuizBtn");
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    startQuizBtn.addEventListener("click", () => {
+      let pool = QUESTIONS_BANK;
+      if (selectedMode === "structure") {
+        pool = QUESTIONS_BANK.filter(q => q.cat === "structure");
+      } else if (selectedMode === "tasks") {
+        pool = QUESTIONS_BANK.filter(q => q.cat === "tasks");
+      }
+      activeQuestions = shuffle(pool);
+      currentIndex = 0;
+      score = 0;
+      mistakes = [];
+
+      quizSetup.classList.add("hidden");
+      quizResult.classList.add("hidden");
+      quizPlay.classList.remove("hidden");
+      showQuestion();
+    });
+
+    function showQuestion() {
+      const item = activeQuestions[currentIndex];
+      document.getElementById("qCounter").textContent = `Вопрос ${currentIndex + 1} из ${activeQuestions.length}`;
+      document.getElementById("qScore").textContent = `Счёт: ${score}`;
+      document.getElementById("qVisual").innerHTML = `<div class="emblem-box">${item.icon}</div>`;
+      document.getElementById("qText").textContent = item.q;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.style.display = "none";
+      nextQBtn.style.display = "none";
+
+      // Shuffle options while tracking correct index
+      const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const shuffledOpts = shuffle(indexedOpts);
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+
+      shuffledOpts.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.type = "button";
+        btn.innerHTML = `<span>${opt.text}</span>`;
+
+        btn.addEventListener("click", () => {
+          const allBtns = optionsList.querySelectorAll(".opt-btn");
+          allBtns.forEach(b => b.disabled = true);
+
+          if (opt.isCorrect) {
+            btn.classList.add("correct");
+            btn.innerHTML += `<span>✓ Верно</span>`;
+            score++;
+            document.getElementById("qScore").textContent = `Счёт: ${score}`;
+          } else {
+            btn.classList.add("wrong");
+            btn.innerHTML += `<span>✕ Ошибка</span>`;
+            // Highlight right one
+            allBtns.forEach((b, i) => {
+              if (shuffledOpts[i].isCorrect) {
+                b.classList.add("correct");
+                b.innerHTML += `<span>✓ Правильный ответ</span>`;
+              }
+            });
+            mistakes.push({
+              question: item.q,
+              yourAnswer: opt.text,
+              rightAnswer: item.opts[item.ans],
+              explanation: item.exp
+            });
+          }
+
+          feedbackBox.textContent = item.exp;
+          feedbackBox.style.display = "block";
+          nextQBtn.style.display = "block";
+          nextQBtn.textContent = currentIndex + 1 < activeQuestions.length ? "Следующий вопрос →" : "Показать результат →";
+        });
+
+        optionsList.appendChild(btn);
+      });
+    }
+
+    nextQBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      quizPlay.classList.add("hidden");
+      quizResult.classList.remove("hidden");
+
+      const total = activeQuestions.length;
+      document.getElementById("finalScore").textContent = `${score} / ${total}`;
+
+      const ratio = score / total;
+      let verdict = "Отличный результат! Вы уверенно ориентируетесь в видах и родах войск РФ.";
+      if (ratio < 0.5) verdict = "Стоит повторить справочник: обратите внимание на разницу между видами ВС РФ и отдельными родами войск.";
+      else if (ratio < 0.85) verdict = "Хороший уровень подготовки! Разберите допущенные ошибки ниже.";
+      document.getElementById("resultVerdict").textContent = verdict;
+
+      const mistakesContainer = document.getElementById("mistakesContainer");
+      mistakesContainer.innerHTML = "";
+      if (mistakes.length > 0) {
+        const title = document.createElement("h3");
+        title.textContent = "Разбор ошибок:";
+        mistakesContainer.appendChild(title);
+
+        mistakes.forEach(m => {
+          const div = document.createElement("div");
+          div.className = "mistake-item";
+          div.innerHTML = `
+            <div style="font-weight: 700; margin-bottom: 0.3rem;">${m.question}</div>
+            <div style="color: var(--red);">Ваш ответ: ${m.yourAnswer}</div>
+            <div style="color: var(--green); font-weight: 600;">Верно: ${m.rightAnswer}</div>
+            <div style="color: var(--muted); margin-top: 0.35rem; font-size: 0.84rem;">${m.explanation}</div>
+          `;
+          mistakesContainer.appendChild(div);
+        });
+      }
+    }
+
+    restartQuizBtn.addEventListener("click", () => {
+      quizResult.classList.add("hidden");
+      quizSetup.classList.remove("hidden");
+    });
+
+    renderReference("all");
+  </script>
+</body>
+</html>
